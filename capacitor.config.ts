@@ -14,7 +14,7 @@ const LIVE_WEB_URL =
   process.env.CAPACITOR_SERVER_URL?.trim() || 'https://abn-1.onrender.com';
 
 const config: CapacitorConfig = {
-  appId: 'com.example.shiabusinessdirectory',
+  appId: 'com.yammtech.abn',
   appName: 'ABN',
   webDir: 'dist',
   server: isProductionApp

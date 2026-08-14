@@ -1,5 +1,5 @@
 {
-  "_comment": "Replace this file with the real google-services.json from Firebase Console. Package name must match applicationId: com.example.shiabusinessdirectory. Copy the downloaded file to android/app/google-services.json (do NOT commit secrets if project is public — use local/CI secrets).",
+  "_comment": "Replace this file with the real google-services.json from Firebase Console. Package name must match applicationId: com.yammtech.abn. Copy the downloaded file to android/app/google-services.json (do NOT commit secrets if project is public — use local/CI secrets).",
   "project_info": {
     "project_number": "000000000000",
     "project_id": "YOUR_FIREBASE_PROJECT_ID",
@@ -10,7 +10,7 @@
       "client_info": {
         "mobilesdk_app_id": "1:000000000000:android:0000000000000000000000",
         "android_client_info": {
-          "package_name": "com.example.shiabusinessdirectory"
+          "package_name": "com.yammtech.abn"
         }
       },
       "oauth_client": [],

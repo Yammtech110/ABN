@@ -59,6 +59,18 @@ staticSites:
     publishPath: dist
     routes:
       - type: rewrite
+        source: /legal/*
+        destination: /legal/:splat
+      - type: rewrite
+        source: /delete-account
+        destination: /delete-account/index.html
+      - type: rewrite
+        source: /delete-account/
+        destination: /delete-account/index.html
+      - type: rewrite
+        source: /delete-account.html
+        destination: /delete-account/index.html
+      - type: rewrite
         source: /*
         destination: /index.html
     envVars:

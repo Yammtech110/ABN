@@ -1,4 +1,4 @@
-package com.example.shiabusinessdirectory;
+package com.yammtech.abn;
 
 import android.os.Bundle;
 import android.webkit.WebSettings;
