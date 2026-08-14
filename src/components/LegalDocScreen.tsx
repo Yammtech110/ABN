@@ -1,7 +1,8 @@
 import React, { useCallback } from 'react';
-import { ArrowLeft, Lock } from 'lucide-react';
+import { ArrowLeft, FileText } from 'lucide-react';
 import { LEGAL_DOCS, LegalDocId } from '../data/legalContent';
 import { useBackHandler } from '../context/BackNavigationContext';
+import { LegalBlocks } from './LegalBlocks';
 
 interface LegalDocScreenProps {
   docId: LegalDocId;
@@ -18,6 +19,8 @@ export const LegalDocScreen: React.FC<LegalDocScreenProps> = ({ docId, onBack })
   }, [onBack]);
 
   useBackHandler(`legal-doc-${docId}`, handleBack, true);
+
+  if (!doc) return null;
 
   return (
     <div
@@ -36,11 +39,11 @@ export const LegalDocScreen: React.FC<LegalDocScreenProps> = ({ docId, onBack })
         </button>
         <div className="min-w-0 flex-1">
           <h1 className="text-sm font-black uppercase tracking-wider flex items-center gap-2 truncate text-white">
-            <Lock className="w-4 h-4 shrink-0 text-[#F08C32]" />
+            <FileText className="w-4 h-4 shrink-0 text-[#F08C32]" />
             <span className="truncate">{doc.title}</span>
           </h1>
           <p className="text-[11px] mt-0.5 font-semibold text-[#CFCFCF]">
-            Updated {doc.updated}
+            Effective {doc.updated}
           </p>
         </div>
       </div>
@@ -48,11 +51,11 @@ export const LegalDocScreen: React.FC<LegalDocScreenProps> = ({ docId, onBack })
       <article className="flex-1 px-5 py-5 pb-10 bg-[#0D0906]" id={`legal-article-${docId}`}>
         {doc.sections.map((s, i) => (
           <section
-            key={s.heading}
+            key={`${s.heading}-${i}`}
             className={`py-4 ${i < doc.sections.length - 1 ? 'border-b border-[#2B231D]' : ''}`}
           >
             <h2 className="text-[13px] font-extrabold text-white mb-2">{s.heading}</h2>
-            <p className="text-[12px] leading-relaxed text-[#CFCFCF]">{s.body}</p>
+            <LegalBlocks blocks={s.blocks} />
           </section>
         ))}
       </article>

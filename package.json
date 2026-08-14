@@ -5,11 +5,12 @@
   "type": "module",
   "scripts": {
     "dev": "vite --port=3000 --host=0.0.0.0",
-    "build": "vite build",
+    "build": "tsx scripts/generate-legal-html.ts && vite build",
     "build:apk:prod": "powershell -ExecutionPolicy Bypass -File scripts/build-production-apk.ps1",
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit",
+    "legal:html": "tsx scripts/generate-legal-html.ts",
     "assets:generate": "npx @capacitor/assets generate --iconBackgroundColor \"#000000\" --iconBackgroundColorDark \"#000000\" --splashBackgroundColor \"#000000\" --splashBackgroundColorDark \"#000000\" --logoSplashScale 0.35",
     "assets:android": "npm run assets:generate -- --android",
     "assets:ios": "npm run assets:generate -- --ios"

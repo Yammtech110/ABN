@@ -16,7 +16,8 @@ import {
   EyeOff,
   ArrowLeft,
 } from 'lucide-react';
-import { SUPPORT_MAILTO } from '../data/legalContent';
+import { LegalDocId, SUPPORT_MAILTO } from '../data/legalContent';
+import { LegalDocModal } from '../components/LegalDocModal';
 import { userFacingError } from '../utils/userFacingError';
 import {
   formatUSPhoneInput,
@@ -69,6 +70,7 @@ export const AuthScreen: React.FC = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirm, setShowConfirm] = useState(false);
+  const [legalDocId, setLegalDocId] = useState<LegalDocId | null>(null);
 
   const resetForm = () => {
     setEmail('');
@@ -863,9 +865,51 @@ export const AuthScreen: React.FC = () => {
                 )}
               </motion.div>
             </AnimatePresence>
+            <p className="text-center text-[10px] text-[#8E8E8E] mt-4 px-2 leading-relaxed">
+              By continuing, you agree to our{' '}
+              <button
+                type="button"
+                onClick={() => setLegalDocId('terms')}
+                className="text-[#F08C32] font-semibold"
+              >
+                Terms
+              </button>
+              {' '}and{' '}
+              <button
+                type="button"
+                onClick={() => setLegalDocId('privacy')}
+                className="text-[#F08C32] font-semibold"
+              >
+                Privacy Policy
+              </button>
+              .
+            </p>
+            <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 mt-3 px-2 pb-2">
+              {(
+                [
+                  ['about', 'About ABN'],
+                  ['guidelines', 'Guidelines'],
+                  ['subscription', 'Subscriptions'],
+                  ['faq', 'FAQ'],
+                  ['contact', 'Contact'],
+                ] as const
+              ).map(([id, label]) => (
+                <button
+                  key={id}
+                  type="button"
+                  onClick={() => setLegalDocId(id)}
+                  className="text-[10px] font-semibold text-[#8E8E8E] hover:text-[#F08C32]"
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
           </div>
         </motion.div>
       </div>
+      {legalDocId && (
+        <LegalDocModal docId={legalDocId} onClose={() => setLegalDocId(null)} />
+      )}
     </div>
   );
 };

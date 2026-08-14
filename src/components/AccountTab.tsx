@@ -18,6 +18,9 @@ import {
   BookOpen,
   CreditCard,
   Ban,
+  Info,
+  Flag,
+  Phone,
 } from 'lucide-react';
 import { EditProfileModal } from './EditProfileModal';
 import { canManageListing, canPostJobs, getUserListing, isPendingSubmission, listingKind } from '../utils/listingAccess';
@@ -301,12 +304,17 @@ export const AccountTab: React.FC<AccountTabProps> = ({ onSwitchTab, onOpenLegal
 
         {(
           [
+            { id: 'about' as const, label: 'About ABN', Icon: Info },
             { id: 'privacy' as const, label: 'Privacy Policy', Icon: Lock },
-            { id: 'terms' as const, label: 'Terms & Conditions', Icon: FileText },
+            { id: 'terms' as const, label: 'Terms and Conditions', Icon: FileText },
             { id: 'guidelines' as const, label: 'Community Guidelines', Icon: BookOpen },
             { id: 'subscription' as const, label: 'Subscription Terms', Icon: CreditCard },
-            { id: 'disclaimers' as const, label: 'Business & Job Disclaimers', Icon: ScrollText },
+            { id: 'businessTerms' as const, label: 'Business & Service Provider Terms', Icon: Briefcase },
+            { id: 'jobDisclaimer' as const, label: 'Job Disclaimer', Icon: ScrollText },
+            { id: 'reporting' as const, label: 'Reporting & Appeals', Icon: Flag },
+            { id: 'deletion' as const, label: 'Account Deletion', Icon: Trash2 },
             { id: 'faq' as const, label: 'FAQ', Icon: HelpCircle },
+            { id: 'contact' as const, label: 'Contact Support', Icon: Phone },
           ] as const
         ).map(({ id, label, Icon }) => (
           <button
@@ -323,19 +331,6 @@ export const AccountTab: React.FC<AccountTabProps> = ({ onSwitchTab, onOpenLegal
             <ChevronRight className="w-4 h-4 text-[#8E8E8E] group-hover:text-white" />
           </button>
         ))}
-
-        <a
-          href={SUPPORT_MAILTO}
-          className="w-full flex items-center justify-between p-4 hover:bg-[#1E1915] transition-colors group"
-          id="row-contact-support"
-          aria-label="Contact Support"
-        >
-          <span className="flex items-center gap-3 text-xs text-white font-semibold min-w-0">
-            <Mail className="w-4.5 h-4.5 text-[#F08C32] shrink-0" />
-            Contact Support
-          </span>
-          <ChevronRight className="w-4 h-4 text-[#8E8E8E] group-hover:text-white shrink-0" />
-        </a>
       </div>
 
       {blockedUsers.length > 0 && (
